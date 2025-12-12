@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Enjila Thapa ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to bottom right, #ffbfd8, #ffd6e8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        max-width: 420px;
+        width: 100%;
+        padding: 25px 20px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff3e78;
+        font-size: 26px;
+        margin-bottom: 18px;
+        word-wrap: break-word;
+    }
+
+    /* Bouquet image styling */
+    .bouquet {
+        width: 80%;
+        max-width: 260px;
+        margin: 10px auto 20px auto;
+        animation: floatBouquet 3s infinite ease-in-out;
+    }
+
+    @keyframes floatBouquet {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    button {
+        margin-top: 10px;
+        background: #ff3e78;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+        max-width: 240px;
+    }
+
+    button:hover {
+        transform: scale(1.07);
+        background: #e02b67;
+    }
+
+    /* Surprise popup */
+    .surprise {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 25px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        text-align: center;
+        font-size: 20px;
+        color: #ff3e78;
+        font-weight: 600;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.4s ease;
+        z-index: 1000;
+    }
+
+    .surprise.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        color: #ff3e78;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.65;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-700px) scale(1.9); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgm" src="music.mp3" autoplay loop></audio>
+
+<!-- Surprise popup message -->
+<div id="surpriseBox" class="surprise">
+    I love you so much, Enjila ❤️
+</div>
+
+<div class="card">
+    <h1>For My Love, Enjila Thapa ❤️</h1>
+
+    <!-- Bouquet image -->
+    <img src="bouquet.png" alt="Bouquet" class="bouquet">
+
+    <button onclick="showSurprise()">
+        Tap for a Surprise
+    </button>
+</div>
+
+<script>
+    // Mobile autoplay fix
+    document.addEventListener('touchstart', function() {
+        const audio = document.getElementById('bgm');
+        audio.play();
+    }, { once: true });
+
+    // Show popup surprise
+    function showSurprise() {
+        document.getElementById("surpriseBox").classList.add("show");
+        setTimeout(() => {
+            document.getElementById("surpriseBox").classList.remove("show");
+        }, 3000);
+    }
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = Math.random() * 18 + 18 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
